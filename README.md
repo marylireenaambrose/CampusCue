@@ -4,7 +4,7 @@ Capstone Project 2, Postgraduate Data Science.
 
 CampusCue ranks students by estimated dropout risk after the first semester, explains each score, and lets advisors record follow-ups. It is a static website (plain HTML, CSS and JavaScript) with no backend. Student files are read in the browser and never uploaded.
 
-**Live demo:** https://YOUR-USERNAME.github.io/campuscue/  (replace after you turn on GitHub Pages)
+**Live demo:** https://marylireenaambrose.github.io/CampusCue/  (replace after you turn on GitHub Pages)
 
 ## Model
 
