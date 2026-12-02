@@ -1,0 +1,23 @@
+{
+  "n_total": 4424,
+  "n_labelled": 3630,
+  "n_train": 2904,
+  "n_test": 726,
+  "test_dropouts": 284,
+  "precision": 0.8231,
+  "recall": 0.8028,
+  "f1": 0.8128,
+  "roc_auc": 0.9076,
+  "confusion_matrix": {
+    "tn": 393,
+    "fp": 49,
+    "fn": 56,
+    "tp": 228
+  },
+  "top20_model_dropouts": 20,
+  "top20_baseline_dropouts": 19,
+  "test_students_with_zero_passed": 142,
+  "baseline_tie_break": "original dataset row order (earliest first)",
+  "threshold": 0.5,
+  "random_state": 42
+}

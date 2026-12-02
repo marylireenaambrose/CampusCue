@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project – CampusCue</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f2f5f7;--surface:#fff;--ink:#16232d;--muted:#5b6b78;--line:#d5dde3;--accent:#0f6b7a;--accent-ink:#fff;--hot:#b4410f;--hot-bg:#fbe9df;--ok:#2d6a4f;--note:#fff7df;
+--serif:"Newsreader",Georgia,serif;--sans:"IBM Plex Sans",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root{--bg:#10181e;--surface:#18232b;--ink:#e6edf1;--muted:#9aabb7;--line:#2a3944;--accent:#4fb3c4;--accent-ink:#06222a;--hot:#ff9a66;--hot-bg:#3a2417;--ok:#7fd1a2;--note:#2d2812}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans)}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header.top{border-bottom:1px solid var(--line);background:var(--surface)}
+header.top .wrap{display:flex;gap:20px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding-top:12px;padding-bottom:12px}
+.brand{font:600 22px var(--serif)}
+nav a{margin-left:18px;text-decoration:none;color:var(--muted);font-weight:500}
+nav a:hover{color:var(--ink)}
+h1{font:600 clamp(30px,5vw,46px)/1.1 var(--serif);margin:36px 0 10px;max-width:20ch}
+h2{font:600 28px/1.2 var(--serif);margin:0 0 12px}
+h3{font-size:16px;margin:18px 0 6px}
+.lede{max-width:62ch;color:var(--muted);margin:0 0 24px}
+section{padding:36px 0;border-top:1px solid var(--line)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:18px}
+.note{background:var(--note);border:1px solid var(--line);border-radius:6px;padding:10px 14px;font-size:14px;margin:0 0 16px}
+.controls{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin-bottom:14px}
+button,.btn{font:500 14px var(--sans);padding:9px 14px;border-radius:6px;border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);cursor:pointer}
+button.alt{background:transparent;color:var(--accent)}
+label{font-size:13px;color:var(--muted);display:block}
+input[type=range]{width:200px;accent-color:var(--accent)}
+input[type=text],input[type=date],select{font:14px var(--sans);padding:6px 8px;border:1px solid var(--line);border-radius:5px;background:var(--bg);color:var(--ink);max-width:100%}
+.slots{font:600 26px var(--serif)}
+.errs{color:var(--hot);font-size:14px;margin:8px 0;white-space:pre-wrap}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--muted);font-size:13px;white-space:nowrap}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.bar{height:8px;border-radius:4px;background:var(--line);width:90px;margin-top:4px}
+.bar i{display:block;height:100%;border-radius:4px;background:var(--hot)}
+.chip{display:inline-block;font-size:12px;border-radius:12px;padding:1px 8px;margin:0 4px 4px 0;border:1px solid var(--line)}
+.up{background:var(--hot-bg);color:var(--hot);border-color:transparent}
+.down{color:var(--ok)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.steps{padding-left:20px;max-width:70ch}
+.ph{color:var(--muted);font-style:italic}
+footer{padding:28px 0 40px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* University-style theme */
+:root{--navy:#0c3866;--navy2:#0a2c52;--gold:#f2b632;--accent:#0c4a8a;--accent-ink:#fff;--bg:#f4f7fa;--note:#fff6dc}
+@media (prefers-color-scheme:dark){:root{--navy:#0a2747;--navy2:#071c35;--accent:#7fb6ee;--accent-ink:#06223f;--bg:#0e161d}}
+a.btn{display:inline-block;text-decoration:none;font-weight:600}
+header.top{background:var(--surface)}
+.logo{display:flex;align-items:center;gap:10px;font:600 22px var(--serif);color:var(--navy)}
+@media (prefers-color-scheme:dark){.logo{color:var(--ink)}}
+.logo i{width:30px;height:34px;background:var(--navy);color:var(--gold);display:grid;place-items:center;border-radius:6px 6px 16px 16px;font:700 16px var(--sans);font-style:normal}
+.hero{background:linear-gradient(135deg,var(--navy2),var(--navy) 60%,#15518f);color:#fff;padding:56px 0}
+.hero-in{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:36px;align-items:center}
+@media (max-width:820px){.hero-in{grid-template-columns:1fr}}
+.hero h1{color:#fff;margin:6px 0 14px;max-width:16ch;font-size:clamp(34px,5.5vw,56px)}
+.hero p{color:#d6e3f1;max-width:52ch;margin:0 0 22px}
+.eyebrow{text-transform:uppercase;letter-spacing:.12em;font-size:12px;font-weight:600;color:var(--gold)!important;margin:0!important}
+.hero .btn{margin:0 10px 10px 0;padding:12px 20px;border-radius:4px}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#1b2733}
+.btn.ghost{background:transparent;border-color:#fff;color:#fff}
+.mock{background:var(--surface);color:var(--ink);border-radius:8px;padding:16px;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.mock b{font-size:13px;color:var(--muted);display:block;margin-bottom:8px}
+.mrow{display:grid;grid-template-columns:22px 1fr 66px;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--line);font-size:14px}
+.mrow .bar{width:100%;margin:0}
+.feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:22px;padding:42px 20px;text-align:center}
+.feat .ic{width:64px;height:64px;border-radius:50%;margin:0 auto 10px;display:grid;place-items:center;font-size:28px;background:var(--navy);box-shadow:0 0 0 4px var(--gold) inset}
+.feat h3{margin:0 0 4px;font-size:15px}
+.feat p{margin:0;font-size:13px;color:var(--muted)}
+.stats{background:var(--navy);color:#fff}
+.stats .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;text-align:center;padding-top:28px;padding-bottom:28px}
+.stats strong{display:block;font:600 36px var(--serif);color:#fff}
+.stats span{font-size:13px;color:#c9d9ea}
+section h2{color:var(--navy)}
+@media (prefers-color-scheme:dark){section h2{color:var(--ink)}}
+.panel{border-top:3px solid var(--gold)}
+th{color:var(--navy)}
+@media (prefers-color-scheme:dark){th{color:var(--muted)}}
+footer{background:var(--navy2);color:#c9d9ea;border:0;margin-top:20px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between}
+footer a{color:#fff;margin-right:16px}
+footer .logo{color:#fff}
+.scene{position:relative;padding-bottom:34px}
+.scene>svg{width:100%;height:auto;display:block;border-radius:10px}
+.scene .mock{position:absolute;right:-6px;bottom:0;width:62%;padding:10px 14px}
+.scene .mrow{padding:6px 0;font-size:13px}
+@media (max-width:820px){.scene .mock{right:0}}
+
+.hero{min-height:440px;display:flex;align-items:center;background:linear-gradient(90deg,rgba(7,28,53,.9),rgba(7,28,53,.5)),url("images/hero.jpg") center/cover,linear-gradient(135deg,#0a2c52,#15518f);padding:48px 0}
+.hero-in{display:block}
+.hero h1{max-width:14ch;text-transform:uppercase;letter-spacing:.01em;font-size:clamp(34px,5.5vw,58px)}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:18px;text-align:left;margin-top:18px}
+.pcard h3{margin:10px 0 2px;font-size:15px}
+.pcard p{margin:0;font-size:13px;color:var(--muted)}
+.ph{aspect-ratio:4/3;border-radius:4px;background-size:cover;background-position:center}
+.duo{padding:32px 0;border-top:1px solid var(--line)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:36px}
+.two h2{font-size:22px}
+.list{list-style:none;margin:0;padding:0}
+.list li{display:grid;grid-template-columns:78px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.list b{color:var(--navy);font-family:var(--serif);font-size:20px;line-height:1.2}
+@media (prefers-color-scheme:dark){.list b{color:var(--gold)}}
+
+nav a[aria-current]{color:var(--ink);border-bottom:2px solid var(--gold);padding-bottom:3px}
+.pagehead{background:linear-gradient(135deg,var(--navy2),var(--navy));color:#fff;padding:34px 0}
+.pagehead h1{color:#fff;margin:0 0 6px;font-size:clamp(28px,4vw,40px);max-width:none}
+.pagehead p{color:#d6e3f1;margin:0;max-width:62ch}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="logo" href="index.html" style="text-decoration:none"><i>C</i>CampusCue</a>
+<nav aria-label="Pages"><a href="index.html">Home</a><a href="dashboard.html">Dashboard</a><a href="project.html" aria-current="page">Project</a><a href="project.html#method">Method</a><a href="project.html#eval">Evaluation</a><a href="project.html#risks">Risks</a></nav>
+</div></header>
+<div class="pagehead"><div class="wrap"><h1>The project</h1><p>Capstone Project 2: objectives, data, method, evaluation and risks.</p></div></div>
+<main class="wrap">
+<section id="about">
+<h2>Overview</h2>
+<p class="lede">CampusCue is a proposed web dashboard that helps college advisors decide which students to contact after the first semester. It uses a supervised machine learning model trained in Python to rank students by estimated dropout risk. Advisors can record the support they offer and schedule a follow-up.</p>
+<div class="grid">
+<div class="panel"><h3>Research question</h3><p>Can first-semester data help advisors identify more students who later drop out when outreach slots are limited?</p></div>
+<div class="panel"><h3>Data</h3><p>Predict Students’ Dropout and Academic Success, a Kaggle dataset based on historical student records from a Portuguese higher education institution. One 35-column CSV with 4,424 records: Dropout 1,421 (positive outcome), Graduate 2,209 (negative outcome), Enrolled 794 (demo-only examples).</p></div>
+<div class="panel"><h3>Scope</h3><p>Within the capstone: first-semester prediction, ranked outreach, follow-up tracking, and deployment of an anonymous demo. Future scope: a college pilot, integration with student information systems, and evaluation of retention after outreach. Advisors retain responsibility for outreach decisions.</p></div>
+</div>
+<h3 style="margin-top:24px">Objectives</h3>
+<ul class="steps">
+<li>Train a logistic regression model on first-semester data to separate dropout from graduation.</li>
+<li>Compare it with a rule that contacts students who passed the fewest subjects.</li>
+<li>Validate CSV uploads, rank risk and show the factors behind each score.</li>
+<li>Record contact status, support offered and the next check-in date.</li>
+<li>Deploy and test a web demo with anonymous IDs.</li>
+</ul>
+</section>
+<section id="method">
+<h2>Method</h2>
+<div class="grid">
+<div class="panel"><h3>Data preparation</h3><p>Verify the predictor fields and the outcome labels. Check missing values, grade ranges, subject counts and the distribution of outcome classes. Use Dropout = 1 and Graduate = 0 and split those 3,630 rows into 80% training and 20% held-out testing. Keep the training and test rows separate and calculate any scaling values from the training set.</p></div>
+<div class="panel"><h3>Model training</h3><p>Use Python and scikit-learn to train a supervised binary classification model with logistic regression, using first-semester grade, number of subjects taken, and number of subjects passed as predictors. Fit the preprocessing and model on the training set, evaluate on held-out records, and save the fitted pipeline for the dashboard.</p></div>
+<div class="panel"><h3>Outreach baseline</h3><p>Rank test students by the number of first-semester subjects passed, starting with the fewest. Use a fixed tie-breaking order and compare the baseline and model using the same test records and outreach limit.</p></div>
+<div class="panel"><h3>Prediction explanations</h3><p>Show which first-semester inputs raised or lowered an individual score relative to the training averages. Advisors can review these inputs alongside the student’s circumstances.</p></div>
+</div>
+<h3 style="margin-top:24px">Advisor workflow</h3>
+<ol class="steps">
+<li>Upload a CSV or load anonymous demo records.</li>
+<li>Check for missing values, invalid grades and counts, and duplicate IDs.</li>
+<li>Estimate dropout risk and rank students by score.</li>
+<li>Choose an outreach limit and review the factors behind each selected score.</li>
+<li>Record contact status, support offered, and the next check-in date.</li>
+<li>Download the ranked outreach list for advisor review.</li>
+</ol>
+</section>
+<section id="eda">
+<h2>Data checks and exploration</h2>
+<p class="lede">The proposal’s data checks, run on the full 4,424-record file before modelling.</p>
+<div class="grid">
+<div class="panel"><h3>Checks</h3><p>No missing values in grade, subjects taken or subjects passed. Grades range from 0 to 18.875. Subjects taken range from 0 to 26. No record has more subjects passed than taken. 180 records have zero subjects taken.</p></div>
+<div class="panel"><h3>Class balance</h3><p>Dropout 1,421, Graduate 2,209 and Enrolled 794. Among the 3,630 labelled records, 39.1% are dropouts. Enrolled records have no final outcome and are used only for demo examples.</p></div>
+<div class="panel"><h3>What the charts show</h3><p>Dropouts average a grade of 7.26 against 12.64 for graduates, and pass 2.55 subjects against 6.23. 40.1% of dropouts passed no subjects, compared with 3.5% of graduates.</p></div>
+</div>
+<div class="grid" style="margin-top:18px">
+<figure style="margin:0"><img src="images/eda_outcomes.png" alt="Bar chart of outcome classes: Dropout 1,421, Graduate 2,209, Enrolled 794" style="width:100%;height:auto;border:1px solid var(--line);border-radius:6px;background:#fff"><figcaption style="font-size:13px;color:var(--muted)">Outcome classes in the dataset.</figcaption></figure>
+<figure style="margin:0"><img src="images/eda_grade.png" alt="Histogram of first-semester grade for dropouts and graduates, with a large group of dropouts at grade zero" style="width:100%;height:auto;border:1px solid var(--line);border-radius:6px;background:#fff"><figcaption style="font-size:13px;color:var(--muted)">First-semester grade by outcome.</figcaption></figure>
+<figure style="margin:0"><img src="images/eda_passed.png" alt="Bar chart of the share of dropouts and graduates by number of subjects passed" style="width:100%;height:auto;border:1px solid var(--line);border-radius:6px;background:#fff"><figcaption style="font-size:13px;color:var(--muted)">Subjects passed by outcome.</figcaption></figure>
+<figure style="margin:0"><img src="images/eda_taken.png" alt="Bar chart of the share of dropouts and graduates by number of subjects taken" style="width:100%;height:auto;border:1px solid var(--line);border-radius:6px;background:#fff"><figcaption style="font-size:13px;color:var(--muted)">Subjects taken by outcome.</figcaption></figure>
+</div>
+</section>
+<section id="eval">
+<h2>Evaluation</h2>
+<p class="lede">Results on the held-out test set of 726 labelled students (20% of 3,630).</p>
+<div class="grid">
+<div class="panel"><h3>Classification (dropout class)</h3>
+<table><tr><th>Precision</th><td id="m-p">0.823</td></tr><tr><th>Recall</th><td id="m-r">0.803</td></tr><tr><th>F1</th><td id="m-f">0.813</td></tr></table></div>
+<div class="panel"><h3>Confusion matrix</h3>
+<table><thead><tr><th></th><th>Predicted dropout</th><th>Predicted graduate</th></tr></thead><tr><th>Actual dropout</th><td id="m-tp">228</td><td id="m-fn">56</td></tr><tr><th>Actual graduate</th><td id="m-fp">49</td><td id="m-tn">393</td></tr></table></div>
+<div class="panel"><h3>Top-20 outreach list</h3>
+<table><tr><th>Model</th><td id="m-t1">20 of 20 were actual dropouts</td></tr><tr><th>Fewest subjects passed</th><td id="m-t2">19 of 20 were actual dropouts</td></tr></table></div>
+</div>
+<p style="font-size:14px;color:var(--muted);max-width:70ch">The project reports how many actual dropouts each ranking method identifies at the same outreach limit. Measuring the effect of outreach on retention would require a college pilot.</p>
+</section>
+<section id="risks">
+<h2>Risks and mitigations</h2>
+<div class="tw"><table>
+<thead><tr><th>Risk</th><th>Description</th><th>Mitigation approach</th></tr></thead>
+<tr><td>Limited representativeness</td><td>The dataset comes from one institution.</td><td>Document its scope and validate on local data before a pilot.</td></tr>
+<tr><td>Prediction errors</td><td>Some students may be missed or flagged incorrectly.</td><td>Report precision and recall and keep decisions with advisors.</td></tr>
+<tr><td>Timing of data</td><td>Later academic results can give the model information unavailable at prediction time.</td><td>Restrict inputs to first-semester fields.</td></tr>
+<tr><td>Unknown outcomes</td><td>Enrolled records have unresolved final outcomes.</td><td>Reserve them for demo examples and evaluate on labelled test records.</td></tr>
+<tr><td>Baseline ties</td><td>Many students may have passed the same number of subjects.</td><td>Use a fixed tie-breaker independent of the outcome.</td></tr>
+<tr><td>Input quality</td><td>Uploads may use a different grade scale or contain missing fields.</td><td>Provide a CSV template and validate values before scoring.</td></tr>
+<tr><td>Hosted demo compatibility</td><td>Browser behavior can vary.</td><td>Test uploads, follow-ups, and exports on the hosted website.</td></tr>
+<tr><td>Student privacy</td><td>Live records may contain identifying information.</td><td>Use anonymous historical records for the demo.</td></tr>
+<tr><td>Limited evidence of impact</td><td>Historical outcomes do not measure the effect of outreach.</td><td>Assess ranking offline and evaluate outreach in a future college pilot.</td></tr>
+</table></div>
+</section>
+<section id="outcomes">
+<h2>Expected outcomes</h2>
+<div class="grid">
+<div class="panel"><h3>Project foundation</h3><p>Public dataset, prediction scope, and local proof of concept.</p></div>
+<div class="panel"><h3>Planned core deliverables</h3><p>Verified dashboard, hosted anonymous demo, and documented model and baseline comparison.</p></div>
+<div class="panel"><h3>Practical use</h3><p>Advisor can prioritize outreach and track check-ins after first-semester results.</p></div>
+<div class="panel"><h3>Future research directions</h3><p>College pilot, evaluation on another institution’s data, and measurement of the effect of outreach.</p></div>
+</div>
+</section>
+<section id="conclusion">
+<h2>Conclusion</h2>
+<p class="lede" style="margin-bottom:0">CampusCue brings dropout-risk estimation and advisor follow-up into one website. A held-out comparison against the fewest-subjects-passed rule shows whether logistic regression adds value at the same outreach limit. Advisors use the scores as one input when deciding whom to contact.</p>
+</section>
+<section id="source">
+<h2>Data source and citation</h2>
+<p class="lede" style="margin-bottom:12px">The project uses one public dataset and adds no other data.</p>
+<div class="panel">
+<p style="margin:0 0 8px"><b>Dataset:</b> Predict Students’ Dropout and Academic Success, 4,424 records, 35 columns, historical records from a Portuguese higher education institution. Accessed on Kaggle: <a href="https://www.kaggle.com/datasets/thedevastator/higher-education-predictors-of-student-retention">kaggle.com/datasets/thedevastator/higher-education-predictors-of-student-retention</a>.</p>
+<p style="margin:0 0 8px"><b>Original creators:</b> Realinho, V., Machado, J., Baptista, L., &amp; Martins, M. V. (2021). Predict Students’ Dropout and Academic Success [Dataset]. UCI Machine Learning Repository. <a href="https://doi.org/10.24432/C5MC89">doi.org/10.24432/C5MC89</a>.</p>
+<p style="margin:0"><b>How it is used:</b> Dropout and Graduate rows train and test the model; Enrolled rows supply anonymous demo examples; only first-semester grade, subjects taken and subjects passed are kept.</p>
+</div>
+</section>
+</main>
+<footer><div class="wrap" style="padding-top:26px;padding-bottom:26px">
+<div><span class="logo"><i>C</i>CampusCue</span><p style="margin:8px 0 0;font-size:14px">Capstone Project 2 · Postgraduate Data Science<br>Scores support, and never replace, advisor judgement.</p></div>
+<div><a href="index.html">Home</a><a href="dashboard.html">Dashboard</a><a href="project.html">Project</a></div>
+</div></footer>
+</body>
+</html>
